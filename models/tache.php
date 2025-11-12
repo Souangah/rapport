@@ -119,6 +119,36 @@ class TacheModels
         return $req->fetchAll();
     }
 
+
+    // dashboard administrateur
+
+  public function ListeTacheAttente()
+  {
+      $req = $this->con->prepare("SELECT * FROM tache WHERE etat = 'En attente'");
+    $req->execute();
+    $sol = $req->fetchall();
+    return $sol;
+  }
+
+        // tache en attente
+  public function ListeTacheCours()
+  {
+      $req = $this->con->prepare("SELECT * FROM tache WHERE etat = 'En cours'");
+    $req->execute();
+    $sol = $req->fetchall();
+    return $sol;
+  }
+
+        // tache en cour
+
+     public function ListeTacheTerminer()
+  {
+      $req = $this->con->prepare("SELECT * FROM tache WHERE etat = 'Terminer'");
+    $req->execute();
+    $sol = $req->fetchall();
+    return $sol;
+  }
+
 }
 
 ?>

@@ -10,10 +10,17 @@ class utilisateur
     // Méthode pour la page de déconnexion
     public function deconnexion()
     {
+    	$utilisateur = new utilisateurmodels();
+    	$utilisateur->code_utilisateur = $_SESSION['code_utilisateur']; // Récupérez le code utilisateur depuis la session
+    	$resultat = $utilisateur->Deconnexion(); // Appelez la méthode Deconnexion du modèle
+    
+
         // Démarrer la session si pas déjà active
         if (session_status() === PHP_SESSION_NONE) {
             session_start();
         }
+
+      
 
         // Supprimer toutes les variables de session
         $_SESSION = [];
@@ -39,6 +46,7 @@ class utilisateur
 
 
 	public function dashboard(){
+
 
 		if (!isset($_SESSION['code_utilisateur'])) {
 
@@ -126,7 +134,7 @@ class utilisateur
 	{
 		$sol = $utilisateur->RechercherUtilisateur($_POST['sai_rechercher']);
 		if(!empty($sol)){
-		  $code_utilisateur = $sol[0]["code_utilisateur"];
+		$code_utilisateur = $sol[0]["code_utilisateur"];
         $nom_prenom = $sol[0]["nom_prenom"];
         $login= $sol[0]["login"];
         $mdp= $sol[0]["mdp"];
@@ -270,6 +278,9 @@ class utilisateur
 			}else{
 				$message = "<p style='color: red'>login et mot de pass incorrect</p>";
 			}
+
+		$utilisateur->code_utilisateur = $_SESSION['code_utilisateur']; // Récupérez le code utilisateur depuis la session
+    	$resultat = $utilisateur->Connecter(); // Appelez la méthode Deconnexion du modèle
 
 
 		}

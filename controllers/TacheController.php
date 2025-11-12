@@ -108,6 +108,55 @@ class Tache
 
     include "views/taches/tache-effectue.php";
     }
+
+        public function TotalTacheEnAttente()
+    {
+        if (!isset($_SESSION['code_utilisateur'])) {
+            
+                 ?>
+            <script type='text/javascript'>document.location.replace('<?php if(substr(((isset($_SERVER["HTTPS"]) ? 'https://' : 'http://').$_SERVER['HTTP_HOST'].dirname($_SERVER["PHP_SELF"])),-1) =="/"){ echo (substr(((isset($_SERVER["HTTPS"]) ? 'https://' : 'http://').$_SERVER['HTTP_HOST'].dirname($_SERVER["PHP_SELF"])), 0,-1)); }else{ echo ((isset($_SERVER["HTTPS"]) ? 'https://' : 'http://').$_SERVER['HTTP_HOST'].dirname($_SERVER["PHP_SELF"]));} ?>/utilisateur/deconnexion');</script>";
+            <?php
+        }
+
+        $code_utilisateur = $_SESSION['code_utilisateur']; 
+        $tache = new TacheModels();
+        $liste = $tache->TacheEffectue($code_utilisateur);
+
+    include "views/taches/tache-effectue.php";
+    }
+
+        public function TotalTacheEnCours()
+    {
+        if (!isset($_SESSION['code_utilisateur'])) {
+            
+                 ?>
+            <script type='text/javascript'>document.location.replace('<?php if(substr(((isset($_SERVER["HTTPS"]) ? 'https://' : 'http://').$_SERVER['HTTP_HOST'].dirname($_SERVER["PHP_SELF"])),-1) =="/"){ echo (substr(((isset($_SERVER["HTTPS"]) ? 'https://' : 'http://').$_SERVER['HTTP_HOST'].dirname($_SERVER["PHP_SELF"])), 0,-1)); }else{ echo ((isset($_SERVER["HTTPS"]) ? 'https://' : 'http://').$_SERVER['HTTP_HOST'].dirname($_SERVER["PHP_SELF"]));} ?>/utilisateur/deconnexion');</script>";
+            <?php
+        }
+
+        $code_utilisateur = $_SESSION['code_utilisateur']; 
+        $tache = new TacheModels();
+        $liste = $tache->TacheEffectue($code_utilisateur);
+
+    include "views/taches/tache-effectue.php";
+    }
+
+
+        public function TotalTacheTerminer()
+    {
+        if (!isset($_SESSION['code_utilisateur'])) {
+            
+                 ?>
+            <script type='text/javascript'>document.location.replace('<?php if(substr(((isset($_SERVER["HTTPS"]) ? 'https://' : 'http://').$_SERVER['HTTP_HOST'].dirname($_SERVER["PHP_SELF"])),-1) =="/"){ echo (substr(((isset($_SERVER["HTTPS"]) ? 'https://' : 'http://').$_SERVER['HTTP_HOST'].dirname($_SERVER["PHP_SELF"])), 0,-1)); }else{ echo ((isset($_SERVER["HTTPS"]) ? 'https://' : 'http://').$_SERVER['HTTP_HOST'].dirname($_SERVER["PHP_SELF"]));} ?>/utilisateur/deconnexion');</script>";
+            <?php
+        }
+
+        $code_utilisateur = $_SESSION['code_utilisateur']; 
+        $tache = new TacheModels();
+        $liste = $tache->TacheEffectue($code_utilisateur);
+
+    include "views/taches/tache-effectue.php";
+    }
 }
 
 ?>

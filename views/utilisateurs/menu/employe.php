@@ -30,7 +30,8 @@
 										<div class="col-7 col-stats">
 											<div class="numbers">
 												<p class="card-category">Mes Tâches en attente</p>
-												<h4 class="card-title"><?php if(!empty($NbreTache[0]['nombre'])) { echo $NbreTache[0]['nombre'];}else{echo 0; } ?></h4>
+												<h4 class="card-title"><?php if(!empty($NbreTacheAttente[0]['nombre'])) 
+												{ echo $NbreTacheAttente[0]['nombre'];}else{echo 0; } ?></h4>
 											</div>
 										</div>
 									</div>

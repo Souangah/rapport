@@ -2,6 +2,7 @@
 
 require "controllers/UtilisateurController.php";
 require "controllers/TacheController.php";
+require "controllers/EmployeController.php";
 
 
 if(isset($_GET['c']) and isset($_GET['a']))

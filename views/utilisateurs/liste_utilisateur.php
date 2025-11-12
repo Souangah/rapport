@@ -278,7 +278,7 @@
 										<table id="basic-datatables" class="display table table-striped table-hover" >
 											<thead>
 												<tr>
-													<th>Id_utilisateur</th>
+													<th>Code_utilisateur</th>
 													<th>Nom_prenom</th>
 													<th>Login</th>
 													<th>Mot de passe</th>
@@ -297,7 +297,7 @@
 														
 												 ?>
 												<tr>
-													<td><?php echo $value['id_utilisateur']; ?></td>
+													<td><?php echo $value['code_utilisateur']; ?></td>
 													<td><?php echo $value['nom_prenom']; ?></td>
 													<td><?php echo $value['login']; ?></td>
 													<td><?php echo $value['mdp']; ?></td>

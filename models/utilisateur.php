@@ -13,6 +13,7 @@ class utilisateurmodels
 	public $photo;
 	public $type;
 	public $poste;
+	public $statut;
 
 	public $con;
 
@@ -142,9 +143,32 @@ class utilisateurmodels
 		return $sol;
 	}
 
+
+
+// deconnection
+
+
+public function Deconnexion()
+{
+    $statut = "Déconnecté";
+    $req = $this->con->prepare("UPDATE utilisateur SET statut=:statut WHERE code_utilisateur=:code_utilisateur");
+    $req->bindParam(":code_utilisateur", $this->code_utilisateur);
+    $req->bindParam(":statut", $statut);
+    $sol = $req->execute();
+    return $sol;
 }
 
 
+public function Connecter()
+{
+    $statut = "Connecté";
+    $req = $this->con->prepare("UPDATE utilisateur SET statut=:statut WHERE code_utilisateur=:code_utilisateur");
+    $req->bindParam(":code_utilisateur", $this->code_utilisateur);
+    $req->bindParam(":statut", $statut);
+    $sol = $req->execute();
+    return $sol;
+}
 
+}
  ?>
 
