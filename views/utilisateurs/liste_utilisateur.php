@@ -293,7 +293,7 @@
 											
 											<tbody>
 
-												<?php if (!empty($ListeUtilisateur)) { foreach ($ListeUtilisateur as $key => $value) {
+										<?php if (!empty($ListeUtilisateur)) { foreach ($ListeUtilisateur as $key => $value) {
 														
 												 ?>
 												<tr>

@@ -143,7 +143,8 @@
 												</tr>
 											</thead>
 											<tbody>
-												<?php if(!empty($liste)) { foreach ($liste as $key => $value) { ?>
+												<?php if(!empty($liste)) { foreach ($liste as $key => $value) { 
+													?>
 													<tr>
 														<td><?php echo $value['code_tache']; ?></td>
 														<td><?php echo $value['libelle']; ?></td>
